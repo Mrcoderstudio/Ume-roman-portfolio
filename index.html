@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Ume Roman Abbasi — Software Engineering Student | Python Developer</title>
+<meta name="description" content="Portfolio of Ume Roman Abbasi, a 5th Semester BS Software Engineering student at The Islamia University of Bahawalpur (IUB) and Python developer building modern web applications.">
+<meta name="author" content="Ume Roman Abbasi">
+<meta name="keywords" content="Ume Roman Abbasi, Python Developer, Software Engineering, IUB, Bahawalpur, Web Development, ClinicDesk">
+<meta property="og:title" content="Ume Roman Abbasi — Software Engineering Student | Python Developer">
+<meta property="og:description" content="Passionate about building modern web applications, developing software solutions, and exploring innovative technologies.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --navy:#0A192F; --bg:#0B1120; --bg2:#0D1628; --blue:#00A8FF; --blue2:#38C6FF;
+  --white:#FFFFFF; --gray:#AAB7C4; --muted:#7E8DA1;
+  --line:rgba(170,183,196,.16); --line2:rgba(0,168,255,.32);
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.07);
+  --radius:20px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,[role="button"]{min-height:36px}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -5%,rgba(0,168,255,.16),transparent 62%),
+  radial-gradient(760px 520px at -10% 32%,rgba(0,90,200,.12),transparent 60%),
+  linear-gradient(180deg,#0B1120 0%,#0A192F 46%,#0B1120 100%)}
+.ambient::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(170,183,196,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(170,183,196,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,transparent 62%)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+
+/* ---------- nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(11,17,32,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px}
+.mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;color:#fff;
+  background:linear-gradient(140deg,var(--blue),#0066CC);box-shadow:0 8px 24px rgba(0,168,255,.35);
+  font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;letter-spacing:-.04em}
+.brand b{font-family:"Sora",sans-serif;font-size:17px;letter-spacing:-.01em;display:block;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.links{display:flex;align-items:center;gap:4px;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:10px;color:var(--gray);font-size:15px;font-weight:600;transition:.22s}
+.links a:hover,.links a.active{color:#fff;background:var(--glass2)}
+.links a.active{color:var(--blue2)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;
+  border:1px solid var(--line2);color:var(--blue2);font-weight:800;font-size:14.5px;background:rgba(0,168,255,.08);transition:.22s}
+.nav-cta:hover{background:var(--blue);color:#fff}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:#fff;cursor:pointer;place-items:center}
+.burger svg{width:22px;height:22px}
+.mobile-menu{display:none}
+
+/* ---------- shared ---------- */
+section{padding:104px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--blue2);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--blue)}
+h2{font-size:clamp(32px,4.4vw,46px);font-weight:700}
+h2 .accent{color:var(--blue2)}
+.lead{color:var(--gray);max-width:640px;margin-top:16px;font-size:17.5px}
+.head{margin-bottom:52px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:14px;
+  font-weight:800;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#0077E6);color:#fff;box-shadow:0 12px 32px rgba(0,168,255,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,168,255,.42)}
+.btn-ghost{background:var(--glass);border-color:var(--line);color:#fff;backdrop-filter:blur(10px)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--line2);background:var(--glass2)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+  border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 24px 50px rgba(0,0,0,.38)}
+.icon-box{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;color:var(--blue2);
+  background:rgba(0,168,255,.12);border:1px solid rgba(0,168,255,.24)}
+.icon-box svg{width:25px;height:25px}
+.js .reveal{opacity:.14;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+/* ---------- hero ---------- */
+.hero{padding:168px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);color:var(--gray);font-size:13.5px;font-weight:700;margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2EE6A8;box-shadow:0 0 0 5px rgba(46,230,168,.14);flex:0 0 8px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero h1 .name{display:block;background:linear-gradient(92deg,#fff 8%,var(--blue2) 62%,var(--blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:20px;font-family:"JetBrains Mono",monospace;color:var(--blue2);font-size:clamp(14.5px,2vw,17.5px);font-weight:500;line-height:1.6}
+.role::before{content:"> ";color:var(--muted)}
+.hero p.desc{color:var(--gray);font-size:18.5px;max-width:560px;margin-top:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);color:var(--gray);font-size:14.5px;font-weight:600}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:17px;height:17px;color:var(--blue2)}
+
+/* code window */
+.code-stage{position:relative;min-width:0}
+.code-stage::before{content:"";position:absolute;inset:8% -4% -6% 6%;border-radius:32px;
+  background:linear-gradient(140deg,rgba(0,168,255,.28),rgba(0,90,200,.05) 60%,transparent);filter:blur(28px);z-index:0}
+.window{position:relative;z-index:1;border-radius:20px;overflow:hidden;border:1px solid rgba(170,183,196,.22);
+  background:rgba(10,20,40,.88);backdrop-filter:blur(18px);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:15px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.win-tab{margin-left:12px;display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:8px;background:rgba(0,168,255,.13);
+  color:#CFE9FA;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.win-tab svg{width:14px;height:14px;color:var(--blue2)}
+.code{padding:24px 22px 26px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.8px;line-height:1.95;overflow:hidden;white-space:nowrap}
+.code .ln{display:flex;gap:18px}
+.code .no{color:#3E4E66;width:18px;text-align:right;flex:0 0 18px;user-select:none}
+.kw{color:#C792EA}.fn{color:#38C6FF}.str{color:#8CE8B8}.pl{color:#D6E2F0}.cm{color:#5C6E86;font-style:italic}.op{color:#7E8DA1}.num{color:#FFC978}
+.cursor{display:inline-block;width:8px;height:17px;background:var(--blue2);vertical-align:-3px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.win-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:13px 18px;border-top:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);justify-content:flex-end}
+.win-foot b{color:#2EE6A8;font-weight:500}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;
+  background:rgba(13,26,50,.92);border:1px solid rgba(0,168,255,.3);backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px rgba(0,0,0,.45);font-weight:800;font-size:13.5px;line-height:1.25}
+.chip small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.chip svg{width:20px;height:20px;color:var(--blue2);flex:0 0 20px}
+.chip-a{top:-22px;right:14px;animation:float 6s ease-in-out infinite}
+.chip-b{bottom:-24px;left:-8px;animation:float 7s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+.about-copy p{color:var(--gray);font-size:18px}
+.about-copy p strong{color:#fff}
+.about-copy p + p{margin-top:18px}
+.facts{padding:8px 28px}
+.fact{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact .icon-box{width:46px;height:46px;flex:0 0 46px;border-radius:13px}
+.fact .icon-box svg{width:21px;height:21px}
+.fact small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.fact b{font-size:16px;line-height:1.45;display:block;margin-top:2px}
+.fact a:hover{color:var(--blue2)}
+
+/* ---------- skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{padding:30px 26px}
+.skill h3{font-size:19px;margin:20px 0 6px}
+.skill p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
+.skill ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.skill li{display:flex;align-items:center;gap:10px;color:#D6E2F0;font-weight:700;font-size:15px;
+  padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(11,17,32,.45)}
+.skill li svg{width:16px;height:16px;color:var(--blue2);flex:0 0 16px}
+
+/* ---------- projects ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{overflow:hidden;display:flex;flex-direction:column}
+.preview{height:198px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(420px 220px at 80% 0%,rgba(0,168,255,.24),transparent 65%),linear-gradient(150deg,#10233F,#0A1628)}
+.preview::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(170,183,196,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(170,183,196,.06) 1px,transparent 1px);background-size:32px 32px}
+.mock{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .35s}
+.project:hover .mock{transform:translate(-50%,-53%)}
+/* clinic dashboard mock */
+.dash{width:238px;border-radius:14px;border:1px solid rgba(170,183,196,.28);background:rgba(9,18,36,.94);padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.dash-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dash-top i{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--blue),#0066CC);display:grid;place-items:center;color:#fff}
+.dash-top i svg{width:15px;height:15px}
+.dash-top b{font-size:12.5px;font-family:"Sora",sans-serif}
+.dash-top span{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#2EE6A8;border:1px solid rgba(46,230,168,.35);padding:2px 7px;border-radius:999px}
+.queue{display:flex;flex-direction:column;gap:7px}
+.queue div{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:10.5px;color:var(--gray);font-weight:700}
+.queue em{font-style:normal;font-family:"JetBrains Mono",monospace;color:var(--blue2);font-size:10.5px}
+.queue s{text-decoration:none;margin-left:auto;height:5px;border-radius:99px;background:rgba(170,183,196,.2);width:52px;position:relative;overflow:hidden}
+.queue s::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,60%);background:var(--blue);border-radius:99px}
+/* tic tac toe mock */
+.board{display:grid;grid-template-columns:repeat(3,52px);gap:8px}
+.board span{width:52px;height:52px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(170,183,196,.26);
+  background:rgba(9,18,36,.92);font-family:"Sora",sans-serif;font-size:23px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.board .x{color:var(--blue2)}.board .o{color:#fff}.board .win{border-color:var(--blue);background:rgba(0,168,255,.2);box-shadow:0 0 0 1px var(--blue),0 12px 30px rgba(0,168,255,.35)}
+/* number mock */
+.guess{width:226px;text-align:center;border-radius:16px;border:1px solid rgba(170,183,196,.28);background:rgba(9,18,36,.94);padding:18px 18px 16px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.guess small{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:10px;letter-spacing:.14em}
+.guess .big{font-family:"Sora",sans-serif;font-size:46px;font-weight:800;line-height:1.1;color:var(--blue2)}
+.guess .range{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);margin-top:8px}
+.guess .track{height:6px;border-radius:99px;background:rgba(170,183,196,.18);margin-top:6px;position:relative}
+.guess .track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:99px;background:linear-gradient(90deg,#0077E6,var(--blue2))}
+.guess .track::after{content:"";position:absolute;left:64%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.project-body{padding:28px;display:flex;flex-direction:column;flex:1}
+.project-body .kicker{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--blue2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.project-body h3{font-size:22px}
+.project-body p{color:var(--gray);font-size:15.5px;margin-top:11px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.tags span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#BFE3FA;padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(0,168,255,.26);background:rgba(0,168,255,.08)}
+.project-links{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.project-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:12px;
+  font-size:14px;font-weight:800;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s}
+.project-links a svg{width:16px;height:16px}
+.project-links a:hover{border-color:var(--line2);color:var(--blue2)}
+.project-links a.demo{background:rgba(0,168,255,.13);border-color:rgba(0,168,255,.3);color:#CFE9FA}
+.project-links a.demo:hover{background:var(--blue);color:#fff}
+
+/* ---------- what i do ---------- */
+.do-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.do{padding:34px 30px;position:relative;overflow:hidden}
+.do::before{content:attr(data-n);position:absolute;top:14px;right:22px;font-family:"Sora",sans-serif;font-size:64px;font-weight:800;
+  color:transparent;-webkit-text-stroke:1px rgba(0,168,255,.22);line-height:1}
+.do h3{font-size:21px;margin:22px 0 11px;position:relative}
+.do p{color:var(--gray);font-size:15.5px;position:relative}
+.do ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px;position:relative}
+.do li{display:flex;gap:10px;align-items:center;color:#D6E2F0;font-size:14.5px;font-weight:600}
+.do li svg{width:16px;height:16px;color:var(--blue2);flex:0 0 16px}
+
+/* ---------- education ---------- */
+.timeline{max-width:820px;position:relative;padding-left:38px}
+.timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,var(--blue),rgba(0,168,255,.08))}
+.t-item{position:relative}
+.t-item::before{content:"";position:absolute;left:-38px;top:30px;width:20px;height:20px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--blue);box-shadow:0 0 0 6px rgba(0,168,255,.14)}
+.edu{padding:34px}
+.edu-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.edu h3{font-size:24px;max-width:520px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(0,168,255,.13);
+  border:1px solid rgba(0,168,255,.3);color:var(--blue2);font-size:13px;font-weight:800;white-space:nowrap}
+.pill svg{width:15px;height:15px}
+.edu .degree{color:var(--blue2);font-weight:800;font-size:17px;margin-top:10px}
+.edu p{color:var(--gray);margin-top:12px;max-width:640px}
+.edu-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line);color:var(--gray);font-size:14.5px;font-weight:700}
+.edu-meta span{display:inline-flex;gap:8px;align-items:center}
+.edu-meta svg{width:17px;height:17px;color:var(--blue2)}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact-info p{color:var(--gray);font-size:17.5px;max-width:440px}
+.c-rows{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.c-row{display:flex;gap:16px;align-items:center;padding:18px 20px}
+.c-row .icon-box{width:48px;height:48px;flex:0 0 48px}
+.c-row small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.c-row b{font-size:15.5px;word-break:break-all;line-height:1.4;display:block}
+a.c-row:hover b{color:var(--blue2)}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials a{width:50px;height:50px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);
+  background:var(--glass);color:var(--gray);transition:.22s}
+.socials a svg{width:21px;height:21px}
+.socials a:hover{color:#fff;background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+form.card{padding:34px}
+form h3{font-size:21px;margin-bottom:6px}
+form .sub{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13.5px;font-weight:800;color:#D6E2F0;margin-bottom:8px}
+input,textarea{width:100%;min-height:52px;padding:13px 16px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(11,17,32,.65);color:#fff;font-size:15.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:138px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#5C6E86}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,168,255,.15)}
+form .btn{width:100%;margin-top:6px}
+.form-note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:rgba(8,13,26,.72);padding:56px 0 34px;margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;justify-content:space-between}
+.foot .brand{margin:0}
+.foot p{color:var(--muted);font-size:14.5px;max-width:330px;margin-top:14px}
+.foot h4{font-family:"Sora",sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.foot nav{display:flex;flex-direction:column}
+.foot nav a{display:inline-flex;align-items:center;min-height:36px;color:var(--gray);font-size:15px;font-weight:600}
+.foot nav a:hover{color:var(--blue2)}
+.foot .socials{margin-top:0}
+.copy{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;
+  justify-content:space-between;color:var(--muted);font-size:13.5px}
+.copy a{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-weight:700}
+.copy a svg{width:15px;height:15px}
+.copy a:hover{color:var(--blue2)}
+
+#toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,18px);
+  z-index:90;background:rgba(13,26,50,.97);border:1px solid var(--line2);color:#fff;padding:14px 20px;border-radius:14px;
+  font-size:14.5px;font-weight:700;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .projects-grid,.do-grid{grid-template-columns:1fr 1fr}
+  .projects-grid .project:last-child{grid-column:span 2}
+  .projects-grid .project:last-child .preview{height:190px}
+  .links a{padding:8px 9px;font-size:14.5px}
+}
+@media(max-width:900px){
+  .links,.nav-cta{display:none}
+  .burger{display:grid}
+  .mobile-menu{display:none;background:rgba(10,17,33,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .mobile-menu.open{display:block;animation:menuIn .28s ease}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .mobile-menu nav{padding:12px 20px 22px;display:flex;flex-direction:column;gap:4px}
+  .mobile-menu a{display:flex;align-items:center;gap:12px;min-height:50px;padding:11px 14px;border-radius:12px;
+    color:var(--gray);font-weight:700;font-size:16px}
+  .mobile-menu a svg{width:18px;height:18px;color:var(--blue2)}
+  .mobile-menu a:hover,.mobile-menu a.active{background:var(--glass2);color:#fff}
+  .mobile-menu a.m-cta{margin-top:10px;justify-content:center;background:linear-gradient(135deg,var(--blue),#0077E6);color:#fff}
+  .mobile-menu a.m-cta svg{color:#fff}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
+  .hero{padding-top:138px}
+  .code-stage{max-width:560px}
+  section{padding:80px 0}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  section{padding:68px 0}
+  .hero{padding:126px 0 76px}
+  .brand small{display:none}
+  .brand b{font-size:15.5px}
+  .cta-row .btn{flex:1 1 100%}
+  .code{font-size:11px;padding:20px 16px 22px}
+  .code .ln{gap:12px}
+  .chip-a{top:-18px;right:6px}
+  .chip-b{bottom:-20px;left:2px}
+  .chip{padding:9px 13px;font-size:12.5px}
+  .skills-grid,.projects-grid,.do-grid{grid-template-columns:1fr}
+  .projects-grid .project:last-child{grid-column:auto}
+  .f-row{grid-template-columns:1fr;gap:0}
+  form.card{padding:26px 22px}
+  .edu{padding:26px 22px}
+  .timeline{padding-left:30px}
+  .t-item::before{left:-30px}
+  .head{margin-bottom:38px}
+  .foot{flex-direction:column;gap:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Ume Roman Abbasi — home">
+      <span class="mark" aria-hidden="true">&lt;/&gt;</span>
+      <span><b>Ume Roman Abbasi</b><small>Python Developer</small></span>
+    </a>
+    <ul class="links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">What I Do</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Contact Me
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg id="burgerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile">
+      <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+      <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>About</a>
+      <a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Skills</a>
+      <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Projects</a>
+      <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>What I Do</a>
+      <a href="#education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>Education</a>
+      <a class="m-cta" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact Me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status"><i></i>BS Software Engineering · 5th Semester · IUB</span>
+      <h1>Hi, I&rsquo;m <span class="name">Ume Roman Abbasi</span></h1>
+      <p class="role">Software Engineering Student | Python Developer</p>
+      <p class="desc">Passionate about building modern web applications, developing software solutions, and exploring innovative technologies. I enjoy transforming ideas into practical digital experiences.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">Explore My Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Contact Me</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bahawalpur, Pakistan</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>The Islamia University of Bahawalpur</span>
+      </div>
+    </div>
+
+    <div class="code-stage" aria-hidden="true">
+      <div class="chip chip-a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span><small>Core language</small>Python</span>
+      </div>
+      <div class="window">
+        <div class="win-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="win-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>developer.py</span>
+        </div>
+        <div class="code">
+          <div class="ln"><span class="no">1</span><span><span class="cm"># Hello, world — this is me</span></span></div>
+          <div class="ln"><span class="no">2</span><span><span class="kw">class</span> <span class="fn">Developer</span><span class="op">:</span></span></div>
+          <div class="ln"><span class="no">3</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span><span class="op">(</span><span class="pl">self</span><span class="op">):</span></span></div>
+          <div class="ln"><span class="no">4</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pl">self.name</span> <span class="op">=</span> <span class="str">"Ume Roman Abbasi"</span></span></div>
+          <div class="ln"><span class="no">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pl">self.degree</span> <span class="op">=</span> <span class="str">"BS Software Eng."</span></span></div>
+          <div class="ln"><span class="no">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pl">self.semester</span> <span class="op">=</span> <span class="num">5</span></span></div>
+          <div class="ln"><span class="no">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="pl">self.stack</span> <span class="op">=</span> <span class="op">[</span><span class="str">"Python"</span><span class="op">,</span><span class="str">"JS"</span><span class="op">,</span><span class="str">"Oracle"</span><span class="op">]</span></span></div>
+          <div class="ln"><span class="no">8</span><span>&nbsp;</span></div>
+          <div class="ln"><span class="no">9</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">build</span><span class="op">(</span><span class="pl">self</span><span class="op">,</span> <span class="pl">idea</span><span class="op">):</span></span></div>
+          <div class="ln"><span class="no">10</span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"practical software"</span> <span class="cursor"></span></span></div>
+        </div>
+        <div class="win-foot"><span><b>●</b> Python</span><span>UTF-8</span><span>IUB · Bahawalpur</span></div>
+      </div>
+      <div class="chip chip-b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span><small>Also building</small>Modern Web Apps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">01 · About</span>
+      <h2>About <span class="accent">Me</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>I&rsquo;m <strong>Ume Roman Abbasi</strong>, a 5th Semester Software Engineering student at The Islamia University of Bahawalpur. I have a strong interest in software development, programming, and modern web technologies.</p>
+        <p>I enjoy learning new technologies, solving programming challenges, and developing practical projects that improve my technical skills. My goal is to become a skilled software engineer and contribute to innovative technology solutions.</p>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="#skills">See My Skills
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="card facts reveal d1">
+        <div class="fact">
+          <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>
+          <span><small>University</small><b>The Islamia University of Bahawalpur (IUB)</b></span>
+        </div>
+        <div class="fact">
+          <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+          <span><small>Degree</small><b>BS Software Engineering · 5th Semester</b></span>
+        </div>
+        <div class="fact">
+          <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <span><small>Focus</small><b>Python Development &amp; Modern Web Technologies</b></span>
+        </div>
+        <div class="fact">
+          <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span><small>Location</small><b>Bahawalpur, Pakistan</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">02 · Skills</span>
+      <h2>Technical <span class="accent">Skills</span></h2>
+      <p class="lead">The languages, technologies and design basics I work with while learning and building practical projects.</p>
+    </div>
+    <div class="skills-grid">
+      <article class="card skill reveal">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        <h3>Programming</h3><p>Writing clean, logical code and solving problems step by step.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Python</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>JavaScript</li>
+        </ul>
+      </article>
+      <article class="card skill reveal d1">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <h3>Web Development</h3><p>Building responsive pages and interactive web experiences.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>HTML5</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CSS3</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>JavaScript</li>
+        </ul>
+      </article>
+      <article class="card skill reveal d2">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+        <h3>Database</h3><p>Storing, organising and working with structured data.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Oracle Database</li>
+        </ul>
+      </article>
+      <article class="card skill reveal d3">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+        <h3>Additional</h3><p>Design sense and thinking skills that support every project.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UI/UX Basics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Graphic Designing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Responsive Web Design</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Problem Solving</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">03 · Projects</span>
+      <h2>Featured <span class="accent">Projects</span></h2>
+      <p class="lead">Practical projects built while learning — from a clinic appointment system to interactive games.</p>
+    </div>
+    <div class="projects-grid">
+
+      <article class="card project reveal">
+        <div class="preview" aria-hidden="true">
+          <div class="mock dash">
+            <div class="dash-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><b>ClinicDesk</b><span>QUEUE</span></div>
+            <div class="queue">
+              <div><em>#01</em> Appointment <s style="--w:88%"></s></div>
+              <div><em>#02</em> Appointment <s style="--w:62%"></s></div>
+              <div><em>#03</em> Appointment <s style="--w:38%"></s></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="kicker">Management System</p>
+          <h3>ClinicDesk</h3>
+          <p>A smart clinic and hospital appointment management system designed to simplify patient appointments, clinic operations, and queue management.</p>
+          <div class="tags"><span>Python</span><span>Web Technologies</span><span>Database</span></div>
+          <div class="project-links">
+            <a href="#" data-placeholder="GitHub link for ClinicDesk is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+            <a class="demo" href="#" data-placeholder="Live demo for ClinicDesk is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal d1">
+        <div class="preview" aria-hidden="true">
+          <div class="mock board">
+            <span class="x win">✕</span><span class="o">○</span><span></span>
+            <span class="o">○</span><span class="x win">✕</span><span></span>
+            <span></span><span class="o">○</span><span class="x win">✕</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="kicker">Interactive Game</p>
+          <h3>Tic Tac Toe Game</h3>
+          <p>An interactive Tic Tac Toe game featuring a clean interface and engaging gameplay.</p>
+          <div class="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
+          <div class="project-links">
+            <a href="#" data-placeholder="GitHub link for Tic Tac Toe is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+            <a class="demo" href="#" data-placeholder="Live demo for Tic Tac Toe is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card project reveal d2">
+        <div class="preview" aria-hidden="true">
+          <div class="mock guess">
+            <small>GUESS THE NUMBER</small>
+            <div class="big">?</div>
+            <div class="range"><span>1</span><span>100</span></div>
+            <div class="track"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="kicker">Interactive Game</p>
+          <h3>Number Guessing Game</h3>
+          <p>A simple interactive number guessing game that challenges users to find the randomly generated number.</p>
+          <div class="tags"><span>Python</span><span>JavaScript</span></div>
+          <div class="project-links">
+            <a href="#" data-placeholder="GitHub link for the Number Guessing Game is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+            <a class="demo" href="#" data-placeholder="Live demo for the Number Guessing Game is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT I DO ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">04 · Interests</span>
+      <h2>What I <span class="accent">Do</span></h2>
+    </div>
+    <div class="do-grid">
+      <article class="card do reveal" data-n="01">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        <h3>Python Development</h3>
+        <p>Building practical software and logic-driven applications with Python — from management systems to small interactive programs that solve real, everyday problems.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Software solutions &amp; logic</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Database-backed projects</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Programming challenges</li>
+        </ul>
+      </article>
+      <article class="card do reveal d1" data-n="02">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <h3>Web Development</h3>
+        <p>Creating modern, responsive web pages with HTML5, CSS3 and JavaScript — clean layouts that work smoothly on mobile, tablet and desktop.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Responsive layouts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interactive interfaces</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clean, readable code</li>
+        </ul>
+      </article>
+      <article class="card do reveal d2" data-n="03">
+        <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <h3>UI &amp; Graphic Designing</h3>
+        <p>Applying UI/UX basics and graphic design to make interfaces clear, attractive and easy to use — because good software should also feel good to use.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UI/UX basics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Graphic designing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Colour, type &amp; spacing</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">05 · Education</span>
+      <h2>My <span class="accent">Education</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <article class="card edu">
+          <div class="edu-top">
+            <h3>The Islamia University of Bahawalpur (IUB)</h3>
+            <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>5th Semester</span>
+          </div>
+          <p class="degree">Bachelor of Science in Software Engineering</p>
+          <p>Studying software development, programming and modern web technologies — and turning what I learn in class into practical projects that strengthen my technical skills.</p>
+          <div class="edu-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bahawalpur, Pakistan</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>BS Software Engineering</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Python · Web · Oracle</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">06 · Contact</span>
+      <h2>Let&rsquo;s Work <span class="accent">Together</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Have a project idea or an opportunity? Feel free to reach out. I&rsquo;d love to connect and discuss how we can work together.</p>
+        <div class="c-rows">
+          <a class="card c-row" href="mailto:umerumanabbasi@gmail.com">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span><small>Email</small><b>umerumanabbasi@gmail.com</b></span>
+          </a>
+          <a class="card c-row" href="https://wa.me/923294713985" target="_blank" rel="noopener">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span><small>WhatsApp</small><b>+92 329 4713985</b></span>
+          </a>
+          <div class="card c-row">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>
+            <span><small>University</small><b>The Islamia University of Bahawalpur (IUB)</b></span>
+          </div>
+          <div class="card c-row">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><small>Location</small><b>Bahawalpur, Pakistan</b></span>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="GitHub (link coming soon)" data-placeholder="GitHub profile link is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="#" aria-label="LinkedIn (link coming soon)" data-placeholder="LinkedIn profile link is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="mailto:umerumanabbasi@gmail.com" aria-label="Email Ume Roman Abbasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+      </div>
+
+      <form class="card reveal d1" id="contactForm" novalidate>
+        <h3>Send a message</h3>
+        <p class="sub">Fill this in and your email app will open with the message ready to send.</p>
+        <div class="f-row">
+          <div class="field">
+            <label for="fName">Your Name</label>
+            <input id="fName" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Your Email</label>
+            <input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fSubject">Subject</label>
+          <input id="fSubject" name="subject" type="text" placeholder="Project idea, opportunity, or just hello" required>
+        </div>
+        <div class="field">
+          <label for="fMessage">Message</label>
+          <textarea id="fMessage" name="message" placeholder="Tell me a little about what you have in mind…" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Send Message
+        </button>
+        <p class="form-note">Opens your email app addressed to umerumanabbasi@gmail.com</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home">
+          <span class="mark" aria-hidden="true">&lt;/&gt;</span>
+          <span><b>Ume Roman Abbasi</b><small>Python Developer</small></span>
+        </a>
+        <p>Software Engineering student at IUB, building modern web applications and practical software solutions.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <nav aria-label="Footer">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+        </nav>
+      </div>
+      <div>
+        <h4>More</h4>
+        <nav aria-label="Footer more">
+          <a href="#services">What I Do</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+          <a href="mailto:umerumanabbasi@gmail.com">Email Me</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <div class="socials">
+          <a href="#" aria-label="GitHub (link coming soon)" data-placeholder="GitHub profile link is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="#" aria-label="LinkedIn (link coming soon)" data-placeholder="LinkedIn profile link is coming soon."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="mailto:umerumanabbasi@gmail.com" aria-label="Email Ume Roman Abbasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Ume Roman Abbasi. All Rights Reserved.</span>
+      <a href="#home">Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Header background + scroll progress */
+  var header = document.getElementById("siteHeader");
+  var progress = document.getElementById("progress");
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle("scrolled", y > 12);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Mobile navigation */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  var burgerIcon = document.getElementById("burgerIcon");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    burgerIcon.innerHTML = open
+      ? '<path d="M18 6 6 18M6 6l12 12"/>'
+      : '<path d="M4 6h16M4 12h16M4 18h16"/>';
+    if (open) header.classList.add("scrolled");
+  }
+  burger.addEventListener("click", function () {
+    setMenu(!menu.classList.contains("open"));
+  });
+  menu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setMenu(false);
+  });
+
+  /* Scroll reveal animations */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Active navigation link */
+  var sections = ["home", "about", "skills", "projects", "services", "education", "contact"]
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var navLinks = document.querySelectorAll(".links a, .mobile-menu a");
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* Toast for placeholder links (real URLs not provided yet) */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 3200);
+  }
+  document.querySelectorAll("[data-placeholder]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      showToast(a.getAttribute("data-placeholder"));
+    });
+  });
+
+  /* Contact form -> opens the visitor's email app, pre-filled */
+  var form = document.getElementById("contactForm");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
+    var subject = document.getElementById("fSubject").value.trim();
+    var message = document.getElementById("fMessage").value.trim();
+
+    if (!name || !email || !subject || !message) {
+      showToast("Please fill in your name, email, subject and message.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showToast("Please enter a valid email address.");
+      document.getElementById("fEmail").focus();
+      return;
+    }
+    var body = message + "\n\n—\n" + name + "\n" + email;
+    window.location.href = "mailto:umerumanabbasi@gmail.com"
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+    showToast("Opening your email app with the message ready to send.");
+  });
+})();
+</script>
+</body>
+</html>
